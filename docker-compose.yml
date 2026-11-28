@@ -1,0 +1,14 @@
+# Запуск: docker compose up -d --build   (подробно — README, раздел «Docker»)
+services:
+  bot:
+    build: .
+    image: job-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CONFIG_PATH: /app/config.yaml
+    volumes:
+      - ./config.yaml:/app/config.yaml   # /channels и /sources правят этот файл
+      - ./data:/app/data                 # база и сессия Telethon
+      - ./logs:/app/logs
+    stop_grace_period: 20s

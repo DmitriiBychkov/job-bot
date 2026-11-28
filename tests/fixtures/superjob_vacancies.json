@@ -1,0 +1,38 @@
+{
+ "_comment": "Составлено по документации API SuperJob 2.0 (api.superjob.ru), не живой ответ: ключа пока нет.",
+ "objects": [
+  {
+   "id": 51234567,
+   "profession": "Тестировщик ПО (QA Engineer)",
+   "firm_name": "ООО «Ромашка»",
+   "link": "https://www.superjob.ru/vakansii/testirovschik-po-51234567.html",
+   "date_published": 1795780800,
+   "payment_from": 150000,
+   "payment_to": 200000,
+   "currency": "rub",
+   "candidat": "Опыт ручного и автоматизированного тестирования.",
+   "vacancyRichText": "<p>Опыт ручного и автоматизированного тестирования.</p>",
+   "town": {"id": 4, "title": "Москва"},
+   "place_of_work": {"id": 2, "title": "На дому"},
+   "type_of_work": {"id": 6, "title": "Полный рабочий день"},
+   "experience": {"id": 3, "title": "От 3 лет"}
+  },
+  {
+   "id": 51234568,
+   "profession": "Оператор склада",
+   "firm_name": "Склад-Сервис",
+   "link": "https://www.superjob.ru/vakansii/operator-sklada-51234568.html",
+   "date_published": 1795694400,
+   "payment_from": 0,
+   "payment_to": 0,
+   "currency": "rub",
+   "candidat": "Работа вахтой 15/15.",
+   "town": {"id": 14, "title": "Санкт-Петербург"},
+   "place_of_work": {"id": 1, "title": "На территории работодателя"},
+   "type_of_work": {"id": 9, "title": "Вахтовый метод"},
+   "experience": {"id": 1, "title": "Без опыта"}
+  }
+ ],
+ "total": 2,
+ "more": false
+}

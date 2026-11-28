@@ -1,0 +1,19 @@
+# Секреты и данные в образ не попадают — они монтируются при запуске
+.env
+config.yaml
+data/
+logs/
+*.session
+
+# Разработка
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+tests/
+requirements-dev.txt
+pytest.ini
+run.bat
+TZ.md
+.git/

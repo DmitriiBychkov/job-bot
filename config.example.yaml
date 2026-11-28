@@ -1,0 +1,116 @@
+# Скопируйте в config.yaml (run.bat делает это сам при первом запуске).
+# Секреты сюда не пишутся — они в .env.
+
+logging:
+  level: INFO          # DEBUG / INFO / WARNING / ERROR
+
+defaults:
+  timezone: Asia/Tbilisi      # часовой пояс нового пользователя
+  catchup_max_hours: 72       # догон после простоя, не глубже
+  history_retention_days: 90  # срок хранения истории отправленных
+  vacancy_retention_days: 90  # вакансии старше удаляются (кроме избранного)
+  fingerprint_retention_days: 180
+  dedup_window_days: 30       # окно поиска кросс-источниковых дублей
+
+# Источники вакансий. Включить/выключить можно и командой /sources.
+#   enabled            — включён ли источник
+#   min_interval_min   — минимальный интервал опроса, минут
+#   rate_limit_per_min — не больше запросов в минуту (HTML: не чаще 1 запроса в 2 с)
+#   lag_hours          — запас назад от последнего опроса, ч, для источников, которые
+#                        выкладывают вакансии с задержкой (повторы отсекает дедупликация)
+sources:
+  remoteok:
+    title: Remote OK
+    enabled: true
+    min_interval_min: 15
+    rate_limit_per_min: 30
+    lag_hours: 48            # публичный фид отстаёт примерно на сутки
+  remotive:
+    title: Remotive
+    enabled: true
+    min_interval_min: 360    # условия API: не чаще 4 раз в сутки
+    rate_limit_per_min: 30
+    lag_hours: 48            # бесплатный API показывает вакансии с задержкой 24 ч
+  weworkremotely:
+    title: We Work Remotely
+    enabled: true
+    min_interval_min: 60     # лента обновляется раз в час (ttl=60)
+    rate_limit_per_min: 30
+  habr_career:
+    title: Хабр Карьера
+    enabled: true
+    min_interval_min: 15
+    rate_limit_per_min: 30   # RSS и карточки — не чаще 1 запроса в 2 с
+  superjob:
+    title: SuperJob
+    enabled: false           # v2: включить после получения SUPERJOB_API_KEY (вписать в .env)
+    min_interval_min: 15
+    rate_limit_per_min: 60   # лимит API — 120 в минуту с IP
+  jobs_ge:
+    title: Jobs.ge
+    enabled: false           # v2: сайт отвечает 410 на запросы не из браузера, обход запрещён ТЗ
+    min_interval_min: 15
+    rate_limit_per_min: 30
+  hr_ge:
+    title: hr.ge
+    enabled: true
+    min_interval_min: 15
+    rate_limit_per_min: 30   # HTML — не чаще 1 запроса в 2 с
+  telegram:
+    title: Telegram-каналы
+    enabled: true
+    min_interval_min: 0        # каналы не опрашиваются: сообщения приходят событиями
+    rate_limit_per_min: 0
+
+# Telegram-каналы: публичные @имена. Команда /channels переписывает этот список
+# (остальной файл не трогает). Читаются через Telethon под отдельным аккаунтом:
+# TG_API_ID/TG_API_HASH в .env, вход один раз — python -m jobbot.tg_login.
+channels:
+  - promopoisk
+  - theypaywell
+  - well_paid_job
+  - perezvonyu
+  - vdhl_good
+  - finexecutive
+
+# Разбор постов из каналов (раздел 7): пост — вакансия, если есть хоть один маркер
+# и нет стоп-слов рекламы. Слова совпадают по началу («вакансия» → «вакансии»).
+telegram:
+  vacancy_markers: ["#вакансия", "#vacancy", "#job", вакансия, ищем, требуется, обязанности,
+                    требования, зарплата, вилка, responsibilities]
+  ad_stopwords: [курс, промокод, "#реклама", erid]
+  join_pause_sec: 10   # пауза между подписками на каналы
+  default_currency: RUB  # валюта суммы без знака в посте на русском («зп 100-200к»)
+
+# Профили поиска — то же, что задаёт мастер /new. При старте импортируются в БД:
+# профиль с тем же названием обновляется из файла, пока его не изменили в чате
+# (изменения в чате важнее файла). Незаполненный фильтр не ограничивает выборку.
+#   user_id        — Telegram ID владельца; если не указан — первый из ALLOWED_USER_IDS
+#   keywords       — через запятую; достаточно любого слова, «+слово» — обязательное
+#   search_in      — all (название и описание) / title (только название)
+#   exclude        — слова-исключения через запятую
+#   grades         — intern, junior, middle, senior, lead, head
+#   formats        — remote, office, hybrid
+#   locations      — города/страны; для удалёнки страна берётся отсюда (Батуми → Грузия)
+#   salary_min     — от, в месяц; сравнивается верхняя граница вилки по курсу ЦБ
+#   currency       — USD / EUR / RUB / GEL
+#   show_no_salary — показывать вакансии без зарплаты (true по умолчанию)
+#   languages      — ru, en, ka
+#   employment     — full, part, project, internship, shift
+#   max_age_hours  — 1 / 6 / 24 / 72 / 168, или since_date: 2026-11-01
+#   sources        — имена источников выше; пусто = все включённые
+#   strict_unknown — true: вакансия с неизвестным полем не подходит
+#   interval_min   — 15 / 30 / 60 / 180 / 360 / 720 / 1440, или schedule_times: "09:00, 18:00"
+#   delivery_mode  — batch / single; quiet_from, quiet_to, quiet_mode (defer / silent)
+profiles:
+  - name: QA удалёнка
+    enabled: true
+    keywords: "qa, тестировщик, test engineer"
+    exclude: "стажёр"
+    formats: remote
+    interval_min: 60
+    delivery_mode: batch
+
+# Оценка релевантности через LLM — во второй версии, пока не используется
+llm:
+  enabled: false

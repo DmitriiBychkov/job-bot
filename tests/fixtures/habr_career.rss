@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Вакансии — Хабр Карьера</title>
+    <description>Вакансии — Хабр Карьера</description>
+    <link>https://career.habr.com/vacancies/rss</link>
+    <language>ru</language>
+    <item>
+      <title>Требуется «Архитектор 1С» (от 260 000 до 300 000 ₽)</title>
+      <description>Компания «Top Selection» ищет хорошего специалиста на вакансию «Архитектор 1С». От 260 000 ₽ до 300 000 ₽. Полный рабочий день. Можно удалённо. Требуемые навыки: #senior, #1C:ERP, #Разработкапод1С.</description>
+      <author>Top Selection</author>
+      <pubDate>Fri, 27 Nov 2026 20:27:27 +0300</pubDate>
+      <link>https://career.habr.com/vacancies/1000167826</link>
+      <guid>1000167826</guid>
+      <image>https://habrastorage.org/getpro/moikrug/uploads/company/100/008/086/9/logo/medium_471913a34c9e1fd546aecd2d816485c8.png</image>
+    </item>
+<item>
+      <title>Требуется «DevOps-инженер »</title>
+      <description>Компания «Actimind» ищет хорошего специалиста на вакансию «DevOps-инженер ». Полный рабочий день. Можно удалённо. Требуемые навыки: #middle, #Linux, #Docker, #MySQL, #PostgreSQL, #CI/CD, #AWS.</description>
+      <author>Actimind</author>
+      <pubDate>Fri, 27 Nov 2026 20:06:50 +0300</pubDate>
+      <link>https://career.habr.com/vacancies/1000170579</link>
+      <guid>1000170579</guid>
+      <image>https://habrastorage.org/getpro/moikrug/uploads/company/198/599/532/logo/medium_1bb87d41d15fe27b500a4bfcde01bb0e.png</image>
+    </item>
+<item>
+      <title>Требуется «Менеджер по развитию бизнеса» (Москва, от 200 000 ₽)</title>
+      <description>Компания «AGIMA» ищет хорошего специалиста на вакансию «Менеджер по развитию бизнеса». Москва (Россия). От 200 000 ₽. Полный рабочий день. Требуемые навыки: #senior, #Управлениелюдьми, #Ведениепереговоров, #Организациябизнеспроцессов.</description>
+      <author>AGIMA</author>
+      <pubDate>Fri, 27 Nov 2026 18:47:53 +0300</pubDate>
+      <link>https://career.habr.com/vacancies/1000169207</link>
+      <guid>1000169207</guid>
+      <image>https://habrastorage.org/getpro/moikrug/uploads/company/237/090/865/logo/medium_fca3a1ead348136a0f9972b9b75bbba2.png</image>
+    </item>
+<item>
+      <title>Требуется «Архитектор для платформы Observability» (Москва)</title>
+      <description>Компания «ГНИВЦ» ищет хорошего специалиста на вакансию «Архитектор для платформы Observability». Москва (Россия). Полный рабочий день. Можно удалённо. Требуемые навыки: #lead, #Java, #PostgreSQL, #ApacheKafka, #UML, #МодельC4.</description>
+      <author>ГНИВЦ</author>
+      <pubDate>Fri, 27 Nov 2026 18:29:12 +0300</pubDate>
+      <link>https://career.habr.com/vacancies/1000167825</link>
+      <guid>1000167825</guid>
+      <image>https://habrastorage.org/getpro/moikrug/uploads/company/744/972/297/logo/medium_0b6f3a319370c1b9ca1988477614b8b7.png</image>
+    </item>
+<item>
+      <title>Требуется «Linux Kernel Developer / Инженер-программист (TATLIN.UNIFIED)»</title>
+      <description>Компания «YADRO» ищет хорошего специалиста на вакансию «Linux Kernel Developer / Инженер-программист (TATLIN.UNIFIED)». Полный рабочий день. Можно удалённо. Требуемые навыки: #lead, #Linux, #Алгоритмы, #Алгоритмыиструктурыданных, #Linuxkernel, #C.</description>
+      <author>YADRO</author>
+      <pubDate>Fri, 27 Nov 2026 18:27:19 +0300</pubDate>
+      <link>https://career.habr.com/vacancies/1000167017</link>
+      <guid>1000167017</guid>
+      <image>https://habrastorage.org/getpro/moikrug/uploads/company/100/005/888/4/logo/medium_eb819572234e132167204b11e8f70dc8.png</image>
+    </item>
+<item>
+      <title>Требуется «Администратор сервисов / DevOps (Kubernetes)» (Москва)</title>
+      <description>Компания «SM Lab» ищет хорошего специалиста на вакансию «Администратор сервисов / DevOps (Kubernetes)». Москва (Россия). Полный рабочий день. Можно удалённо. Требуемые навыки: #Openstack, #Linux, #Kubernetes, #Ansible.</description>
+      <author>SM Lab</author>
+      <pubDate>Fri, 27 Nov 2026 18:27:07 +0300</pubDate>
+      <link>https://career.habr.com/vacancies/1000169564</link>
+      <guid>1000169564</guid>
+      <image>https://habrastorage.org/getpro/moikrug/uploads/company/170/007/741/logo/medium_97823adb689b9853f963b306bd348fbc.jpg</image>
+    </item>
+</channel>
+</rss>

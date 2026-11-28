@@ -1,0 +1,18 @@
+# Секреты и данные (раздел 8: токены и сессия Telethon — только в .env и data/)
+.env
+config.yaml
+data/
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Тесты и инструменты
+.coverage
+htmlcov/
+*.session
+*.session-journal
+*.tmp
