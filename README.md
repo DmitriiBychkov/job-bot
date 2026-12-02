@@ -277,6 +277,13 @@ schtasks /Delete /TN "job-bot" /F
 
 **Тесты:**
 
+В GitHub Actions проверка `Bot tests` запускает весь набор `pytest` на Linux с Python 3.12
+при открытии или обновлении pull request и при отправке изменений в `main`.
+Результаты доступны во вкладке **Actions**, там же можно запустить проверку вручную.
+Токен бота и сессия Telegram для тестов не нужны.
+
+Локальный запуск в PowerShell:
+
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
